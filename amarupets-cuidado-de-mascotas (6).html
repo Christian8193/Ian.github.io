@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amaru Pets — Guía de cuidado animal</title>
+<style>
+  :root{
+    --noche: #1B2A4A;
+    --noche-2: #263a63;
+    --ocre: #C68B2C;
+    --ocre-2: #E4A93B;
+    --arcilla: #8B4226;
+    --salvia: #6B7C5C;
+    --papel: #F2EAD8;
+    --papel-2: #E8DCC0;
+    --tinta: #241A12;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  @font-face{
+    font-family:'Fraunces';
+    src: local('Fraunces');
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--papel);
+    color:var(--tinta);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:var(--serif);
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,234,216,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(27,42,74,0.12);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+  }
+  .logo{
+    font-family:var(--serif);
+    font-size:1.35rem;
+    font-weight:700;
+    color:var(--noche);
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo svg{width:28px; height:28px; flex-shrink:0;}
+  .navlinks{display:flex; gap:28px; font-size:0.92rem; font-weight:600;}
+  .navlinks a{
+    color:var(--noche);
+    position:relative;
+    padding-bottom:2px;
+  }
+  .navlinks a::after{
+    content:'';
+    position:absolute; left:0; bottom:-2px;
+    width:0; height:2px; background:var(--ocre);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  @media(max-width:720px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:110px 32px 90px;
+    background:
+      radial-gradient(ellipse at 85% -10%, rgba(198,139,44,0.18), transparent 55%),
+      var(--noche);
+    color:var(--papel);
+    overflow:hidden;
+  }
+  .amaru-line{
+    position:absolute;
+    top:0; right:-8%;
+    width:60%; height:100%;
+    opacity:0.5;
+  }
+  .hero-inner{
+    max-width:1080px; margin:0 auto;
+    position:relative; z-index:2;
+  }
+  .eyebrow{
+    font-size:0.8rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ocre-2);
+    font-weight:700;
+    margin-bottom:18px;
+    display:inline-block;
+  }
+  h1.display{
+    font-size:clamp(2.4rem, 5.5vw, 4.1rem);
+    line-height:1.05;
+    max-width:16ch;
+    color:#fff;
+  }
+  h1.display em{
+    font-style:italic;
+    color:var(--ocre-2);
+  }
+  .hero-sub{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:1.08rem;
+    color:rgba(242,234,216,0.82);
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding:14px 26px;
+    border-radius:3px;
+    font-weight:700;
+    font-size:0.95rem;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:var(--ocre);
+    color:var(--tinta);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(198,139,44,0.35);}
+  .btn-ghost{
+    border:1.5px solid rgba(242,234,216,0.4);
+    color:var(--papel);
+  }
+  .btn-ghost:hover{border-color:var(--ocre-2); color:var(--ocre-2);}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding:96px 0;
+    position:relative;
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .tag{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--arcilla);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .tag::before{
+    content:'';
+    width:26px; height:2px;
+    background:var(--arcilla);
+  }
+  section h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.5rem);
+    color:var(--noche);
+  }
+  .section-sub{
+    margin-top:14px;
+    color:#544639;
+    max-width:56ch;
+  }
+
+  /* ---------- ALIMENTACION ---------- */
+  .feed-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2px;
+    background:rgba(27,42,74,0.1);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .feed-card{
+    background:var(--papel);
+    padding:32px 26px;
+  }
+  .feed-card .num{
+    font-family:var(--serif);
+    font-size:0.95rem;
+    color:var(--ocre);
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .feed-card h3{
+    font-size:1.2rem;
+    color:var(--noche);
+    margin-bottom:10px;
+  }
+  .feed-card p{font-size:0.94rem; color:#544639;}
+  @media(max-width:820px){ .feed-grid{grid-template-columns:1fr;} }
+
+  .warn-box{
+    margin-top:40px;
+    background:rgba(139,66,38,0.07);
+    border-left:3px solid var(--arcilla);
+    padding:26px 30px;
+    border-radius:0 6px 6px 0;
+  }
+  .warn-box h4{
+    font-family:var(--serif);
+    color:var(--arcilla);
+    font-size:1.05rem;
+    margin-bottom:10px;
+  }
+  .warn-list{
+    display:flex; flex-wrap:wrap; gap:10px 22px;
+    list-style:none;
+    font-size:0.92rem;
+  }
+  .warn-list li{
+    display:flex; align-items:center; gap:6px;
+  }
+  .warn-list li::before{
+    content:'✕';
+    color:var(--arcilla);
+    font-weight:700;
+    font-size:0.8rem;
+  }
+
+  /* ---------- CUIDADOS ---------- */
+  .care-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  .care-item{
+    display:flex; gap:18px;
+    padding:26px;
+    background:#fff;
+    border-radius:8px;
+    border:1px solid rgba(27,42,74,0.08);
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .care-item:hover{
+    border-color:var(--ocre);
+    transform:translateY(-3px);
+  }
+  .care-icon{
+    width:44px; height:44px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:var(--papel-2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .care-icon svg{width:22px; height:22px; stroke:var(--noche);}
+  .care-item h3{font-size:1.05rem; color:var(--noche); margin-bottom:6px;}
+  .care-item p{font-size:0.9rem; color:#544639;}
+  @media(max-width:720px){ .care-list{grid-template-columns:1fr;} }
+
+  /* ---------- NUEVO CUIDADOR (timeline) ---------- */
+  .timeline{
+    position:relative;
+    padding-left:36px;
+    border-left:2px solid rgba(27,42,74,0.15);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-43px; top:2px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--papel);
+    border:2.5px solid var(--ocre);
+  }
+  .tl-item .period{
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    font-weight:700;
+    color:var(--ocre);
+    margin-bottom:6px;
+  }
+  .tl-item h3{font-size:1.15rem; color:var(--noche); margin-bottom:8px;}
+  .tl-item p{font-size:0.95rem; color:#544639; max-width:60ch;}
+
+  /* ---------- AMARU PETS BLOCK ---------- */
+  .amaru-block{
+    background:var(--noche);
+    color:var(--papel);
+    border-radius:14px;
+    padding:64px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .amaru-block::before{
+    content:'';
+    position:absolute;
+    right:-60px; bottom:-60px;
+    width:280px; height:280px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(198,139,44,0.25), transparent 70%);
+  }
+  .amaru-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:center;
+    position:relative; z-index:2;
+  }
+  .amaru-block .tag{color:var(--ocre-2);}
+  .amaru-block .tag::before{background:var(--ocre-2);}
+  .amaru-block h2{color:#fff; font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:16px;}
+  .amaru-block p{color:rgba(242,234,216,0.82); font-size:0.98rem; margin-bottom:14px; max-width:52ch;}
+  .amaru-feats{
+    list-style:none;
+    margin-top:22px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .amaru-feats li{
+    display:flex; gap:10px; align-items:flex-start;
+    font-size:0.92rem;
+    color:var(--papel);
+  }
+  .amaru-feats li strong{
+    color:#fff;
+  }
+  .amaru-feats li::before{
+    content:'';
+    width:6px; height:6px; border-radius:50%;
+    background:var(--ocre-2);
+    margin-top:8px; flex-shrink:0;
+  }
+  .collar-visual{
+    display:flex; align-items:center; justify-content:center;
+  }
+  .collar-visual svg{width:100%; max-width:260px; height:auto;}
+
+  .amaru-cta{
+    margin-top:30px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+
+  @media(max-width:820px){
+    .amaru-grid{grid-template-columns:1fr;}
+    .amaru-block{padding:48px 28px;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 40px;
+    border-top:1px solid rgba(27,42,74,0.12);
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:20px;
+  }
+  .footer-logo{
+    font-family:var(--serif); font-weight:700; font-size:1.15rem; color:var(--noche);
+  }
+  .footer-links{display:flex; gap:22px; font-size:0.9rem; font-weight:600; color:var(--noche);}
+  .footer-note{
+    margin-top:26px;
+    font-size:0.8rem;
+    color:#8a7c6b;
+  }
+
+  @media(prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <img src="amaru-pets-logo.png" alt="Amaru Pets" style="width:38px; height:38px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+      Amaru Pets
+    </div>
+    <div class="navlinks">
+      <a href="#alimentacion">Alimentación</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#cachorros">Mascotas jóvenes</a>
+      <a href="#nuevos">Nuevo cuidador</a>
+      <a href="#amaru">Amaru Pets</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="amaru-line" viewBox="0 0 500 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M420 -20C380 60 300 90 260 150C210 225 300 280 350 220C400 160 320 100 270 160C210 230 260 320 340 330C430 340 440 240 380 230C320 220 300 300 360 340C440 390 470 480 400 540C340 590 260 560 260 490C260 430 340 420 360 480C385 555 300 620 220 600C130 575 130 470 210 450"
+      stroke="#C68B2C" stroke-width="2" opacity="0.55"/>
+  </svg>
+  <div class="hero-inner">
+    <img src="amaru-pets-logo.png" alt="Amaru Pets" style="width:88px; height:88px; border-radius:50%; object-fit:cover; margin-bottom:24px; box-shadow:0 8px 30px rgba(0,0,0,0.35);">
+    <span class="eyebrow">Amaru Pets · Guía de cuidado</span>
+    <h1 class="display">Cuidar bien a un animal empieza por <em>entenderlo</em></h1>
+    <p class="hero-sub">Una guía práctica sobre alimentación, cuidados diarios y los primeros pasos si recién estás aprendiendo a cuidar una mascota — preparada por Amaru Pets, collares personalizados con QR para Lima.</p>
+    <div class="hero-cta">
+      <a href="#cachorros" class="btn btn-primary">Empezar por lo básico</a>
+      <a href="#amaru" class="btn btn-ghost">Conocer Amaru Pets</a>
+    </div>
+  </div>
+</header>
+
+<!-- ALIMENTACIÓN -->
+<section id="alimentacion">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Alimentación</span>
+      <h2>Dar de comer bien no es solo llenar el plato</h2>
+      <p class="section-sub">La alimentación cambia según la especie, la edad y el tamaño del animal. Estas son las bases que aplican a la mayoría de perros y gatos.</p>
+    </div>
+
+    <div class="feed-grid">
+      <div class="feed-card">
+        <div class="num">01</div>
+        <h3>Porciones según su peso</h3>
+        <p>La cantidad de alimento se calcula según el peso y nivel de actividad, no "a ojo". El empaque del balanceado trae una tabla de referencia; úsala como punto de partida.</p>
+      </div>
+      <div class="feed-card">
+        <div class="num">02</div>
+        <h3>Horarios fijos</h3>
+        <p>Comer a la misma hora todos los días ayuda a la digestión y evita ansiedad. Cachorros y gatitos necesitan más comidas al día que un adulto.</p>
+      </div>
+      <div class="feed-card">
+        <div class="num">03</div>
+        <h3>Agua fresca siempre</h3>
+        <p>El agua debe cambiarse a diario y estar disponible en todo momento, incluso más importante que la comida misma.</p>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <h4>Alimentos que nunca deben comer</h4>
+      <ul class="warn-list">
+        <li>Chocolate</li>
+        <li>Cebolla y ajo</li>
+        <li>Uvas y pasas</li>
+        <li>Aguacate (palta)</li>
+        <li>Huesos cocidos</li>
+        <li>Xilitol (edulcorante)</li>
+        <li>Comida muy condimentada</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CUIDADOS -->
+<section id="cuidados" style="background:var(--papel-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Cuidados diarios</span>
+      <h2>Lo que un animal necesita, más allá de comer</h2>
+      <p class="section-sub">Salud, higiene y actividad son igual de importantes que la alimentación. Aquí lo esencial para mantener a tu mascota sana.</p>
+    </div>
+
+    <div class="care-list">
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 2-3 2-5 0-3-2.5-5-5-5-2 0-3 1-4 2-1-1-2-2-4-2-2.5 0-5 2-5 5 0 2 .5 3.5 2 5l7 7 7-7z"/></svg>
+        </div>
+        <div>
+          <h3>Visitas al veterinario</h3>
+          <p>Un chequeo cada 6 a 12 meses, vacunas al día y desparasitación regular previenen la mayoría de enfermedades.</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-4 6-7 8-7s6 3 8 7c-2 4-6 7-8 7s-6-3-8-7z"/><circle cx="12" cy="12" r="2.2"/></svg>
+        </div>
+        <div>
+          <h3>Higiene regular</h3>
+          <p>Baños según su pelaje (no en exceso), cepillado semanal, limpieza de oídos y corte de uñas cada 3-4 semanas.</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-8 4 4 4-10 4 14"/></svg>
+        </div>
+        <div>
+          <h3>Ejercicio diario</h3>
+          <p>Paseos, juego o espacio para moverse según la energía de la raza. Un animal aburrido suele desarrollar comportamiento destructivo.</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </div>
+        <div>
+          <h3>Espacio seguro</h3>
+          <p>Un lugar propio para descansar, lejos de ruidos fuertes, con temperatura adecuada y sin objetos peligrosos a su alcance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CACHORROS Y GATITOS -->
+<section id="cachorros" style="background:var(--papel-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Mascotas de pocos meses</span>
+      <h2>Cuidar a un cachorro o gatito recién llegado</h2>
+      <p class="section-sub">Un animal de pocos meses no es una versión pequeña de un adulto: duerme más, come distinto, se enferma más fácil y todavía está aprendiendo las reglas del mundo. Esto es lo primero que debes saber.</p>
+    </div>
+
+    <div class="care-list">
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        </div>
+        <div>
+          <h3>Comidas más frecuentes</h3>
+          <p>Hasta los 6 meses necesitan comer 3 a 4 veces al día, en porciones pequeñas, con alimento formulado para cachorro o gatito (no el de adulto).</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-8 4 4 4-10 4 14"/></svg>
+        </div>
+        <div>
+          <h3>Duermen mucho, y está bien</h3>
+          <p>Un cachorro o gatito puede dormir 16 a 20 horas al día. No lo despiertes para jugar; el descanso es parte de su desarrollo.</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 2-3 2-5 0-3-2.5-5-5-5-2 0-3 1-4 2-1-1-2-2-4-2-2.5 0-5 2-5 5 0 2 .5 3.5 2 5l7 7 7-7z"/></svg>
+        </div>
+        <div>
+          <h3>Calendario de vacunas</h3>
+          <p>Las primeras vacunas empiezan entre las 6 y 8 semanas de vida, con refuerzos cada 3-4 semanas. No debe salir a la calle hasta completar el esquema.</p>
+        </div>
+      </div>
+
+      <div class="care-item">
+        <div class="care-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-4 6-7 8-7s6 3 8 7c-2 4-6 7-8 7s-6-3-8-7z"/><circle cx="12" cy="12" r="2.2"/></svg>
+        </div>
+        <div>
+          <h3>Todavía está aprendiendo</h3>
+          <p>Morder, arañar o hacer sus necesidades fuera de lugar no es "maldad": es parte de cómo explora el mundo. Corrige con calma y refuerzo positivo, nunca con golpes o gritos.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      <h4>Señales de alerta en un animal joven</h4>
+      <ul class="warn-list">
+        <li>Diarrea o vómito persistente</li>
+        <li>No quiere comer por más de un día</li>
+        <li>Decaimiento extremo</li>
+        <li>Encías pálidas</li>
+        <li>Dificultad para respirar</li>
+      </ul>
+    </div>
+    <p class="section-sub" style="margin-top:22px;">Si notas alguna de estas señales, contacta a un veterinario el mismo día: en animales jóvenes los cuadros se agravan mucho más rápido que en un adulto.</p>
+  </div>
+</section>
+
+<!-- NUEVOS CUIDADORES -->
+<section id="nuevos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Si es tu primera mascota</span>
+      <h2>Los primeros días con un animal nuevo</h2>
+      <p class="section-sub">Adoptar o comprar una mascota por primera vez puede ser abrumador. Esta línea de tiempo te ayuda a organizar lo esencial.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="period">Antes de llegar</span>
+        <h3>Prepara el espacio</h3>
+        <p>Ten listo comedero, bebedero, cama, correa o transportadora, y retira objetos pequeños, cables o plantas tóxicas del alcance del animal.</p>
+      </div>
+      <div class="tl-item">
+        <span class="period">Primeros 3 días</span>
+        <h3>Deja que se adapte</h3>
+        <p>Es normal que esté nervioso, coma poco o se esconda. No lo fuerces a socializar; dale tiempo y un lugar tranquilo.</p>
+      </div>
+      <div class="tl-item">
+        <span class="period">Primera semana</span>
+        <h3>Establece rutina</h3>
+        <p>Horarios de comida, paseo y descanso fijos. La rutina genera seguridad, sobre todo en cachorros y animales rescatados.</p>
+      </div>
+      <div class="tl-item">
+        <span class="period">Primer mes</span>
+        <h3>Visita al veterinario y registro</h3>
+        <p>Lleva a tu mascota a un chequeo general, confirma su plan de vacunas y aprovecha para identificarla correctamente.</p>
+      </div>
+      <div class="tl-item">
+        <span class="period">En adelante</span>
+        <h3>Observa sus señales</h3>
+        <p>Cambios en el apetito, energía o comportamiento suelen ser la primera señal de que algo no anda bien. Conocerlo bien es la mejor herramienta de cuidado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMARU PETS -->
+<section id="amaru">
+  <div class="wrap">
+    <div class="amaru-block">
+      <div class="amaru-grid">
+        <div>
+          <span class="tag">Amaru Pets</span>
+          <h2>Un collar que cuida, aunque tú no estés cerca</h2>
+          <p>Amaru Pets diseña collares personalizados con código QR para mascotas. Al escanear el collar, cualquier persona puede ver el perfil de tu mascota y contactarte de inmediato si se pierde. Nacimos en Lima con una idea simple: que ninguna mascota se quede sin forma de volver a casa.</p>
+          <ul class="amaru-feats">
+            <li><strong>Collar personalizado:</strong> con el nombre de tu mascota, en distintos colores y tallas según su tamaño.</li>
+            <li><strong>Código QR con perfil digital:</strong> nombre, foto, condiciones médicas y datos de contacto, editables cuando quieras.</li>
+            <li><strong>Aviso inmediato si se pierde:</strong> quien la encuentre escanea el QR y te contacta al instante, sin necesidad de apps ni registros.</li>
+            <li><strong>Materiales resistentes al agua y al uso diario:</strong> pensados para paseos, parque y playa.</li>
+            <li><strong>Ideal para la etapa de adaptación:</strong> el momento en que más se pierden las mascotas nuevas, mientras aprenden su entorno.</li>
+            <li><strong>Atención personalizada:</strong> te asesoramos sobre la talla y el diseño según tu mascota, directo por WhatsApp.</li>
+            <li><strong>Entrega en Lima:</strong> coordinamos el envío o la entrega según tu zona.</li>
+          </ul>
+          <div class="amaru-cta">
+            <a href="https://instagram.com/amaru.pets" target="_blank" rel="noopener" class="btn btn-primary">Ver en Instagram</a>
+            <a href="https://wa.me/51966368535" target="_blank" rel="noopener" class="btn btn-ghost">Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <div class="collar-visual">
+          <div style="text-align:center;">
+            <img src="amaru-pets-qr.png" alt="Código QR de Amaru Pets" style="width:100%; max-width:220px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.3);">
+            <p style="margin-top:14px; font-size:0.82rem; color:rgba(242,234,216,0.75); letter-spacing:0.04em;">Escanea y llega a @amaru.pets</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="amaru-pets-logo.png" alt="Amaru Pets" style="width:32px; height:32px; border-radius:50%; object-fit:cover;">
+        Amaru Pets
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com/amaru.pets" target="_blank" rel="noopener">Instagram · @amaru.pets</a>
+        <a href="https://wa.me/51966368535" target="_blank" rel="noopener">WhatsApp · +51 966 368 535</a>
+      </div>
+    </div>
+    <p class="footer-note">Guía educativa creada por Amaru Pets — Lima, Perú. Esta información es de carácter general; ante cualquier duda de salud, consulta siempre con un veterinario.</p>
+  </div>
+</footer>
+
+</body>
+</html>
